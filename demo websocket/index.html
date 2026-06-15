@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>websocket Server demo</h1>
+    <script>
+        // for finding the current port
+        const {port} = window.location;
+        // websocket available in browser
+        const connection = new WebSocket(`ws://localhost:${port}`);
+        // clent send the message to server jab open hoga
+        connection.onopen = () => {
+            connection.send('pingg hello from the client ...');
+            // for handling the message that come from frontend 
+            connection.onmessage = (message) => {
+                console.log(message);
+            }
+        };
+    </script>
+</body>
+</html>
