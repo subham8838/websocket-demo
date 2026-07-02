@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Chat Application</h1>
+    <div>
+    <input type="text" name="" placeholder="enter the message ..." id="message-input">
+    <button id="message-send-button">send</button>
+    <ul id="message-container"></ul>
+    </div>
+    <script>
+        const msgInput = document.getElementById('message-input');
+        const msgSendButton = document.getElementById('message-send-button');
+        const msgContainer = document.getElementById('message-container');
+        // for finding the current port
+        const {port} = window.location;
+        // websocket available in browser
+        const connection = new WebSocket(`ws://localhost:${port}`);
+        // clent send the message to server jab open hoga
+        // this is completed a basic chat application only change and modify the ui
+        // the concept is remain same
+        connection.onopen = () => {
+            connection.onmessage = (message) => {
+                console.log(`message revc...`,message);
+                const rawData = message.data;
+                const parseData = JSON.parse(rawData);
+                const text = parseData.mesage;
+            
+                const li = document.createElement('li');
+                li.innerText = text ;
+                msgContainer.appendChild(li);
+            }
+            
+            msgSendButton.addEventListener('click',(ev) =>{
+                // which msg we enter take that value and send them to backend 
+                const value = msgInput.value ;
+                // send to server that msg
+                connection.send(JSON.stringify({mesage : value }));
+            })
+        };
+    </script>
+</body>
+</html>
